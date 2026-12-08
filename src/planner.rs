@@ -17,6 +17,8 @@ pub const STEP_KEYS: &[&str] = &[
     "yarn.build",
     "bun.install",
     "bun.build",
+    "go.download",
+    "cargo.fetch",
     "env.copy",
 ];
 
@@ -138,6 +140,20 @@ pub fn plan(
             let c = format!("{m} run build");
             push(&mut steps, build_key, c.clone(), c);
         }
+    }
+
+    // Go and Rust: fetch what go.sum / Cargo.lock pin, like `composer install`.
+    if is_file(cwd, "go.mod") {
+        let c = "go mod download".to_string();
+        push(&mut steps, "go.download", c.clone(), c);
+    }
+    if is_file(cwd, "Cargo.toml") {
+        let c = if is_file(cwd, "Cargo.lock") {
+            "cargo fetch --locked"
+        } else {
+            "cargo fetch"
+        };
+        push(&mut steps, "cargo.fetch", "cargo fetch".into(), c.into());
     }
 
     for command in extra_run {
@@ -428,6 +444,29 @@ mod tests {
                 "pnpm install",
                 "pnpm run build",
             ]
+        );
+    }
+
+    #[test]
+    fn go_and_rust_projects() {
+        let d = tmp("go");
+        put(&d, "go.mod", "module example.com/x\n");
+        assert_eq!(commands(&d), ["go mod download"]);
+
+        let d = tmp("cargo");
+        put(&d, "Cargo.toml", "[package]\nname = \"x\"\n");
+        assert_eq!(commands(&d), ["cargo fetch"]);
+        put(&d, "Cargo.lock", "version = 4\n");
+        assert_eq!(commands(&d), ["cargo fetch --locked"]);
+        assert!(plan(&d, &["cargo.fetch".into()], &[], None, false).is_empty());
+
+        let d = tmp("mixed");
+        put(&d, "composer.json", "{}");
+        put(&d, "go.mod", "module x\n");
+        put(&d, "Cargo.toml", "");
+        assert_eq!(
+            commands(&d),
+            ["composer install", "go mod download", "cargo fetch"]
         );
     }
 

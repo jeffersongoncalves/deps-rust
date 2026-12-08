@@ -57,7 +57,7 @@ fn nothing_to_do_in_an_empty_directory() {
         assert_eq!(run.code, 0);
         assert!(
             run.stdout.contains(
-                "  INFO  Nothing to do — no composer.json, package.json, or JS lockfile found."
+                "  INFO  Nothing to do — no composer.json, package.json, JS lockfile, go.mod, or Cargo.toml found."
             ),
             "{}",
             run.stdout
@@ -91,6 +91,27 @@ fn dry_run_lists_the_detected_steps() {
         "{}",
         run.stdout
     );
+}
+
+#[test]
+fn dry_run_go_and_rust_projects() {
+    let root = tmp();
+    put(&root, "go.mod", "module example.com/x\n");
+    put(&root, "Cargo.toml", "[package]\nname = \"x\"\n");
+    put(&root, "Cargo.lock", "version = 4\n");
+
+    let run = deps(&root, &["--dry-run"]);
+    assert_eq!(run.code, 0, "{}", run.stdout);
+    assert!(
+        run.stdout
+            .contains("  - go mod download\n  - cargo fetch --locked\n"),
+        "{}",
+        run.stdout
+    );
+
+    deps(&root, &["config:skip", "go.download"]);
+    let run = deps(&root, &["--dry-run"]);
+    assert!(!run.stdout.contains("go mod download"), "{}", run.stdout);
 }
 
 #[test]
@@ -153,7 +174,7 @@ fn skips_and_unskips_a_step() {
     let run = deps(&root, &["config:skip", "deno.install"]);
     assert_eq!(run.code, 1);
     assert!(run.stdout.contains(
-        "Unknown step 'deno.install'. Valid steps: composer.install, composer.post-update-cmd, npm.install, npm.build, pnpm.install, pnpm.build, yarn.install, yarn.build, bun.install, bun.build, env.copy"
+        "Unknown step 'deno.install'. Valid steps: composer.install, composer.post-update-cmd, npm.install, npm.build, pnpm.install, pnpm.build, yarn.install, yarn.build, bun.install, bun.build, go.download, cargo.fetch, env.copy"
     ));
 
     let run = deps(&root, &["config:skip", "npm.build", &repo(&root)]);

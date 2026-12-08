@@ -14,7 +14,7 @@ use std::process::ExitCode;
 const REPO_OWNER: &str = "jeffersongoncalves";
 const REPO_NAME: &str = "deps-rust";
 
-/// Detect and install project dependencies (Composer, npm, pnpm, yarn, bun) and run their build scripts.
+/// Detect and install project dependencies (Composer, npm, pnpm, yarn, bun, Go, Cargo) and run their build scripts.
 #[derive(Parser)]
 #[command(name = "deps", version)]
 struct Cli {
@@ -27,7 +27,7 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
-    /// Detect composer.json/package.json + lockfile (npm/pnpm/yarn/bun) and run install + build steps
+    /// Detect composer.json/package.json + lockfile (npm/pnpm/yarn/bun), go.mod, Cargo.toml and run install + build steps
     Install {
         /// Path to the project directory (defaults to the current directory)
         path: Option<String>,
@@ -64,7 +64,7 @@ enum Command {
     /// Add a step to the skip list (global or per-repo)
     #[command(name = "config:skip")]
     ConfigSkip {
-        /// Step to skip (composer.install, composer.post-update-cmd, npm.install, npm.build, pnpm.install, pnpm.build, yarn.install, yarn.build, bun.install, bun.build)
+        /// Step to skip (composer.install, composer.post-update-cmd, npm.install, npm.build, pnpm.install, pnpm.build, yarn.install, yarn.build, bun.install, bun.build, go.download, cargo.fetch, env.copy)
         step: String,
         #[command(flatten)]
         target: Target,
@@ -179,7 +179,7 @@ fn summary() {
 
   USAGE:  <command> [options] [arguments]
 
-  install       Detect composer.json/package.json + lockfile (npm/pnpm/yarn/bun) and run install + build steps
+  install       Detect composer.json/package.json + lockfile (npm/pnpm/yarn/bun), go.mod, Cargo.toml and run install + build steps
   self-update   Update the deps CLI to the latest version
 
   config:run    Add an extra command to run after the detected steps (global or per-repo)
@@ -263,7 +263,7 @@ fn install(
 
     let steps = planner::plan(&cwd, &skip, &extra_run, manager.as_deref(), cfg!(windows));
     if steps.is_empty() {
-        out.info("Nothing to do — no composer.json, package.json, or JS lockfile found.");
+        out.info("Nothing to do — no composer.json, package.json, JS lockfile, go.mod, or Cargo.toml found.");
         return true;
     }
 

@@ -2,7 +2,7 @@
 
 # deps-rust
 
-Detect `composer.json`, `package.json` and lockfiles in a directory and run the matching install/build commands, in order, so you don't have to remember which package manager a given repo uses. One native `deps` binary.
+Detect `composer.json`, `package.json`, JS lockfiles, `go.mod` and `Cargo.toml` in a directory and run the matching install/build commands, in order, so you don't have to remember which package manager a given repo uses. One native `deps` binary.
 
 ```console
 > deps --dry-run
@@ -44,7 +44,7 @@ Cargo reserves the target name `deps`, so `cargo install` puts the binary on you
 
 Coming from deps-cli? Run `composer global remove jeffersongoncalves/deps-cli` first so the two `deps` commands don't clash. Your `~/.deps-cli/config.json` and per-repo files keep working.
 
-`composer`/`npm`/`pnpm`/`yarn`/`bun` still need to be on `PATH`, as needed by the detected project.
+`composer`/`npm`/`pnpm`/`yarn`/`bun`/`go`/`cargo` still need to be on `PATH`, as needed by the detected project.
 
 ## Usage
 
@@ -73,6 +73,11 @@ Each rule is independent, a directory can trigger several of them, and steps run
 
 More than one lockfile can be present (a repo mid-migration): each manager gets its own steps.
 
+4. `go.mod` → `go mod download` (step `go.download`).
+5. `Cargo.toml` → `cargo fetch`, or `cargo fetch --locked` when `Cargo.lock` exists (step `cargo.fetch`).
+
+Go and Rust steps only fetch what the lockfiles pin, the same idea as `composer install`; nothing is built or upgraded.
+
 If `package.json` exists but **no** lockfile does, `deps` asks which manager to use (default: the first of npm/pnpm/yarn/bun found on `PATH`). Without a terminal, or with `-n`, it takes that default. `--package-manager=npm|pnpm|yarn|bun` answers upfront.
 
 Nothing found → "Nothing to do", exit 0. Execution stops at the first failing step; output streams live.
@@ -95,7 +100,7 @@ deps config:show                                 # global / repo / effective con
 
 Every `config:*` command takes an optional directory after its argument (default: the current one) and `--global` to write the global file.
 
-Valid steps: `composer.install`, `composer.post-update-cmd`, `npm.install`, `npm.build`, `pnpm.install`, `pnpm.build`, `yarn.install`, `yarn.build`, `bun.install`, `bun.build`, `env.copy`.
+Valid steps: `composer.install`, `composer.post-update-cmd`, `npm.install`, `npm.build`, `pnpm.install`, `pnpm.build`, `yarn.install`, `yarn.build`, `bun.install`, `bun.build`, `go.download`, `cargo.fetch`, `env.copy`.
 
 ## `self-update`
 
