@@ -1,0 +1,32 @@
+{
+  "version": "0.1.0",
+  "description": "Detect composer.json, package.json and lockfiles (npm, pnpm, yarn, bun) in a project and run the matching install and build steps.",
+  "homepage": "https://github.com/jeffersongoncalves/deps-rust",
+  "license": "MIT",
+  "notes": "Installs as `deps`. Run `composer global remove jeffersongoncalves/deps-cli` first if you have the PHP version.",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/jeffersongoncalves/deps-rust/releases/download/0.1.0/deps-rust-0.1.0-x86_64-pc-windows-msvc.zip",
+      "hash": ""
+    },
+    "arm64": {
+      "url": "https://github.com/jeffersongoncalves/deps-rust/releases/download/0.1.0/deps-rust-0.1.0-aarch64-pc-windows-msvc.zip",
+      "hash": ""
+    }
+  },
+  "bin": "deps.exe",
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/jeffersongoncalves/deps-rust/releases/download/$version/deps-rust-$version-x86_64-pc-windows-msvc.zip"
+      },
+      "arm64": {
+        "url": "https://github.com/jeffersongoncalves/deps-rust/releases/download/$version/deps-rust-$version-aarch64-pc-windows-msvc.zip"
+      }
+    },
+    "hash": {
+      "url": "$url.sha256"
+    }
+  }
+}

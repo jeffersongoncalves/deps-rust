@@ -1,0 +1,36 @@
+[package]
+name = "deps-rust"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Detect composer.json, package.json and lockfiles (npm, pnpm, yarn, bun) in a project and run the matching install and build steps."
+license = "MIT"
+repository = "https://github.com/jeffersongoncalves/deps-rust"
+readme = "README.md"
+keywords = ["composer", "npm", "pnpm", "install", "cli"]
+categories = ["command-line-utilities"]
+exclude = ["/banners", "/bucket", "/.github"]
+
+# Cargo reserves the `deps` target name (target/<profile>/deps), so the crate
+# builds `deps-rust`; release archives, Scoop and winget ship it as `deps`.
+[[bin]]
+name = "deps-rust"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.6", features = ["derive"] }
+serde = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+regex-lite = "0.1"
+sha1_smol = "1"
+self_update = { version = "1.3", default-features = false, features = ["ureq", "rustls", "github", "archive-zip", "compression-zip-deflate", "archive-tar", "compression-tar-gz"] }
+self-replace = "1"
+terminal_size = "0.4"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_Console"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
