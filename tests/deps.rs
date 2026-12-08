@@ -6,10 +6,13 @@ struct Run {
     stdout: String,
 }
 
+/// A fresh directory per call (a counter: macOS clocks are too coarse for parallel tests).
 fn tmp() -> PathBuf {
+    static N: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
     let dir = std::env::temp_dir().join(format!(
-        "deps-rust-test-{}-{}",
+        "deps-rust-test-{}-{}-{}",
         std::process::id(),
+        N.fetch_add(1, std::sync::atomic::Ordering::Relaxed),
         std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()
