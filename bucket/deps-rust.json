@@ -7,11 +7,11 @@
   "architecture": {
     "64bit": {
       "url": "https://github.com/jeffersongoncalves/deps-rust/releases/download/0.1.0/deps-rust-0.1.0-x86_64-pc-windows-msvc.zip",
-      "hash": ""
+      "hash": "f41b53d2c5509a50a8819db3f1d424c30394c1cbcad998808f2ba7ad0c3f5307"
     },
     "arm64": {
       "url": "https://github.com/jeffersongoncalves/deps-rust/releases/download/0.1.0/deps-rust-0.1.0-aarch64-pc-windows-msvc.zip",
-      "hash": ""
+      "hash": "bc42a97dfbe53388839681f5e49d4a4051d7bfb8c1b145c9d2868955a115e8db"
     }
   },
   "bin": "deps.exe",
