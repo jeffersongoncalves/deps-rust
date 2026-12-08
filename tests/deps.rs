@@ -87,7 +87,9 @@ fn dry_run_lists_the_detected_steps() {
     assert!(run.stdout.contains("  - composer run post-update-cmd\n"));
     assert!(
         run.stdout
-            .contains("  - pnpm install\n  - pnpm run build\n")
+            .contains("  - pnpm install\n  - pnpm run build\n"),
+        "{}",
+        run.stdout
     );
 }
 
