@@ -1,17 +1,17 @@
 {
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Detect composer.json, package.json and lockfiles (npm, pnpm, yarn, bun), go.mod and Cargo.toml in a project and run the matching install and build steps.",
   "homepage": "https://github.com/jeffersongoncalves/deps-rust",
   "license": "MIT",
   "notes": "Installs as `deps`. Run `composer global remove jeffersongoncalves/deps-cli` first if you have the PHP version.",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/jeffersongoncalves/deps-rust/releases/download/0.1.1/deps-rust-0.1.1-x86_64-pc-windows-msvc.zip",
-      "hash": "90c50380af7eda54cbacf6dbf0197a4cad844e85f0b104bbb7597debc2442ad9"
+      "url": "https://github.com/jeffersongoncalves/deps-rust/releases/download/0.1.2/deps-rust-0.1.2-x86_64-pc-windows-msvc.zip",
+      "hash": "cc4e066b0e88a6684f47bd85b47c6f73b4bfa8e5a4a653a58314a3d1129c0826"
     },
     "arm64": {
-      "url": "https://github.com/jeffersongoncalves/deps-rust/releases/download/0.1.1/deps-rust-0.1.1-aarch64-pc-windows-msvc.zip",
-      "hash": "72ae3d097c626068b55eaaa3c05ddb078d0ab8fe24074dfe909420ccb3451189"
+      "url": "https://github.com/jeffersongoncalves/deps-rust/releases/download/0.1.2/deps-rust-0.1.2-aarch64-pc-windows-msvc.zip",
+      "hash": "5c8fded24e52ad94bc44a15464ac3acfc524d65c5d3c61da643f03f13e9f0126"
     }
   },
   "bin": "deps.exe",
