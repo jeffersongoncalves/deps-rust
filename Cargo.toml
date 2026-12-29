@@ -1,6 +1,6 @@
 [package]
-name = "deps-rust"
-version = "0.1.1"
+name = "jeffersongoncalves-deps-rust"
+version = "0.1.2"
 edition = "2024"
 rust-version = "1.85"
 description = "Detect composer.json, package.json and lockfiles (npm, pnpm, yarn, bun), go.mod and Cargo.toml in a project and run the matching install and build steps."
