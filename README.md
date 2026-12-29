@@ -35,7 +35,7 @@ winget install JeffersonGoncalves.DepsRust
 **Cargo**
 
 ```console
-cargo install deps-rust
+cargo install jeffersongoncalves-deps-rust
 ```
 
 Cargo reserves the target name `deps`, so `cargo install` puts the binary on your `PATH` as `deps-rust`. Rename (or copy) it to `deps` if you want the short command; Scoop, winget and the release archives already ship it as `deps`.
